@@ -94,7 +94,7 @@ const Candles = z
 
 export type RawCandle = z.infer<typeof Candle>;
 
-const Symbol = z.enum(PAIRS).meta({ description: 'Trading pair (Binance spot symbol, hardcoded list of 10)' });
+const TradingPair = z.enum(PAIRS).meta({ description: 'Trading pair (Binance spot symbol, hardcoded list of 10)' });
 
 async function loadCandles(
   interval: Interval,
@@ -128,7 +128,7 @@ export default class KLinesController {
   })
   @get('symbols.json', { staticParams: [{}] })
   static getSymbols = procedure({
-    output: z.array(Symbol).meta({
+    output: z.array(TradingPair).meta({
       description: 'Ordered list of supported Binance spot trading pair symbols.',
       example: [...PAIRS],
     }),
@@ -169,7 +169,7 @@ export default class KLinesController {
   @get('15m/{symbol}/{startDate}.json', { staticParams: staticParamsFor(START_DATES_15m) })
   static getKlines15m = procedure({
     params: z.object({
-      symbol: Symbol,
+      symbol: TradingPair,
       startDate: z
         .enum(START_DATES_15m)
         .meta({ description: '15m window start date (Monday, UTC, YYYY-MM-DD). Window covers 7 days / 672 candles.' }),
@@ -185,7 +185,7 @@ export default class KLinesController {
   @get('30m/{symbol}/{startDate}.json', { staticParams: staticParamsFor(START_DATES_30m) })
   static getKlines30m = procedure({
     params: z.object({
-      symbol: Symbol,
+      symbol: TradingPair,
       startDate: z
         .enum(START_DATES_30m)
         .meta({ description: '30m window start date (Monday, UTC). Window covers 14 days / 672 candles.' }),
@@ -201,7 +201,7 @@ export default class KLinesController {
   @get('1h/{symbol}/{startDate}.json', { staticParams: staticParamsFor(START_DATES_1h) })
   static getKlines1h = procedure({
     params: z.object({
-      symbol: Symbol,
+      symbol: TradingPair,
       startDate: z
         .enum(START_DATES_1h)
         .meta({ description: '1h window start date (1st of month, UTC). Window covers 1 calendar month.' }),
@@ -217,7 +217,7 @@ export default class KLinesController {
   @get('2h/{symbol}/{startDate}.json', { staticParams: staticParamsFor(START_DATES_2h) })
   static getKlines2h = procedure({
     params: z.object({
-      symbol: Symbol,
+      symbol: TradingPair,
       startDate: z
         .enum(START_DATES_2h)
         .meta({ description: '2h window start date (UTC). Window covers 2 calendar months.' }),
@@ -233,7 +233,7 @@ export default class KLinesController {
   @get('4h/{symbol}/{startDate}.json', { staticParams: staticParamsFor(START_DATES_4h) })
   static getKlines4h = procedure({
     params: z.object({
-      symbol: Symbol,
+      symbol: TradingPair,
       startDate: z
         .enum(START_DATES_4h)
         .meta({ description: '4h window start date (1st of Jan/Apr/Jul/Oct, UTC). Window covers 1 calendar quarter.' }),
@@ -249,7 +249,7 @@ export default class KLinesController {
   @get('6h/{symbol}/{startDate}.json', { staticParams: staticParamsFor(START_DATES_6h) })
   static getKlines6h = procedure({
     params: z.object({
-      symbol: Symbol,
+      symbol: TradingPair,
       startDate: z
         .enum(START_DATES_6h)
         .meta({ description: '6h window start date (1st of Jan/Jul, UTC). Window covers 6 calendar months.' }),
@@ -265,7 +265,7 @@ export default class KLinesController {
   @get('8h/{symbol}/{startDate}.json', { staticParams: staticParamsFor(START_DATES_8h) })
   static getKlines8h = procedure({
     params: z.object({
-      symbol: Symbol,
+      symbol: TradingPair,
       startDate: z
         .enum(START_DATES_8h)
         .meta({ description: '8h window start date (1st of Jan/Jul, UTC). Window covers 6 calendar months.' }),
@@ -281,7 +281,7 @@ export default class KLinesController {
   @get('12h/{symbol}/{startDate}.json', { staticParams: staticParamsFor(START_DATES_12h) })
   static getKlines12h = procedure({
     params: z.object({
-      symbol: Symbol,
+      symbol: TradingPair,
       startDate: z
         .enum(START_DATES_12h)
         .meta({ description: '12h window start date (1st of Jan, UTC). Window covers 1 calendar year.' }),
@@ -297,7 +297,7 @@ export default class KLinesController {
   @get('1d/{symbol}/{startDate}.json', { staticParams: staticParamsFor(START_DATES_1d) })
   static getKlines1d = procedure({
     params: z.object({
-      symbol: Symbol,
+      symbol: TradingPair,
       startDate: z
         .enum(START_DATES_1d)
         .meta({ description: '1d window start date (1st of Jan, even years, UTC). Window covers 2 calendar years.' }),
@@ -313,7 +313,7 @@ export default class KLinesController {
   @get('3d/{symbol}/{startDate}.json', { staticParams: staticParamsFor(START_DATES_3d) })
   static getKlines3d = procedure({
     params: z.object({
-      symbol: Symbol,
+      symbol: TradingPair,
       startDate: z
         .enum(START_DATES_3d)
         .meta({ description: '3d window start date (1st of Jan, every 5 years, UTC). Window covers 5 calendar years.' }),
@@ -329,7 +329,7 @@ export default class KLinesController {
   @get('1w/{symbol}/{startDate}.json', { staticParams: staticParamsFor(START_DATES_1w) })
   static getKlines1w = procedure({
     params: z.object({
-      symbol: Symbol,
+      symbol: TradingPair,
       startDate: z
         .enum(START_DATES_1w)
         .meta({ description: '1w window start date (1st of Jan, every 10 years, UTC). Window covers 10 calendar years.' }),
@@ -345,7 +345,7 @@ export default class KLinesController {
   @get('1M/{symbol}/{startDate}.json', { staticParams: staticParamsFor(START_DATES_1M) })
   static getKlines1M = procedure({
     params: z.object({
-      symbol: Symbol,
+      symbol: TradingPair,
       startDate: z
         .enum(START_DATES_1M)
         .meta({ description: '1M window start date (1st of Jan, every 20 years, UTC). Window covers 20 calendar years of monthly candles (≤240).' }),
